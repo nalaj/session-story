@@ -6,6 +6,8 @@
 - `session-story/.claude-plugin/marketplace.json` is removed: its `source` pointed at a folder that does not exist from inside the plugin. The repository's root `marketplace.json` still lists the plugin.
 - `npm run smoke` checks the plugin folder against the directory's file rules and runs the CLI from a packed npm tarball.
 - Releases publish `cli/` to npm.
+- `extract --log <file>` reads Codex session files and `codex exec` JSON, Cursor Agent, OpenCode, and headless Claude Code, including Paperclip run logs that wrap them. Each format is translated into the same story model, and missing source data is disclosed on the page.
+- The Usage panel names the agent that did or did not report a cost instead of always citing Claude Code.
 
 ## 0.5.1
 
@@ -16,7 +18,6 @@
 
 - Plugin manifest: `session-story/.claude-plugin/` now holds `plugin.json`, a square listing icon and its own `marketplace.json`, so the skill folder validates as a plugin on its own.
 - Extraction stays inside the project folder. When the project is a subfolder of a larger git repo, only files under it are credited to turns and read, by project-relative path; before, a file elsewhere in the repo could be credited and its committed contents shown. Files outside the project are never read from disk for the full-file view (their edits keep their diffs). `render --open` passes the path to the opener without a shell.
-
 ## 0.4.0
 
 - Installable as a Claude Code plugin: the repository is a plugin marketplace (`.claude-plugin/marketplace.json`). Run `/plugin marketplace add nalaj/session-story`, then `/plugin install session-story@session-story`.
