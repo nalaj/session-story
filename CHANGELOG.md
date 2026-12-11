@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1
+
+- Plugin directory review fixes. The schema moved from `session-story/schemas/` to `cli/schemas/` and now ships with the npm package; the plugin folder holds only `SKILL.md`, `LICENSE`, the plugin manifest and its icon.
+- `SKILL.md` no longer carries web addresses, package-manager mentions outside the pinned CLI commands, or non-ASCII punctuation. `plugin.json` drops its `repository` field and keeps `homepage` and `author.url`.
+
 ## 0.6.0
 
 - The CLI moved out of the skill folder into its own npm package, [`session-story`](https://www.npmjs.com/package/session-story) (source in `cli/`). The skill now runs it with `npx -y session-story@0.6.0`, pinned to the skill's version. The Claude Code plugin directory accepts only Markdown, text, JSON, YAML and images from unverified publishers, so `session-story/` now holds only `SKILL.md`, the schema, the plugin manifest and its icon.
