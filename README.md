@@ -18,7 +18,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/Agent-Skill-7C3AED?style=flat-square" alt="Agent Skill" />
   <img src="https://img.shields.io/badge/node-%3E%3D18.18-339933?style=flat-square" alt="Node 18.18 or later" />
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.0-0891b2?style=flat-square" alt="Version 0.5.1" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.1-0891b2?style=flat-square" alt="Version 0.6.1" /></a>
 </p>
 
 ## Session Story
@@ -156,7 +156,7 @@ Two toggles in the nav apply across the views, and persist across visits:
 - **Four views, one file** — Review for you, Diff for a teammate, Story for a stakeholder, Report for anyone asking "so what actually happened, and where did the time and tokens go"; no server needed to view any of them.
 - **Zero runtime dependencies** — pure Node.js, inline CSS/JS, works over `file://`.
 - **Stays light on long sessions** — each distinct diff is carried once as data and rendered when you open it, and every view and turn you have not opened yet is carried inert, so a long session opens with a few thousand live elements instead of tens of thousands. The page needs JavaScript; printing renders everything.
-- **Typed IR, validated before render** — `story.json` follows [`session-story/schemas/story.schema.json`](session-story/schemas/story.schema.json); `validate` checks its shape and, in `--strict` mode, that every turn and the session have a summary.
+- **Typed IR, validated before render** — `story.json` follows [`cli/schemas/story.schema.json`](cli/schemas/story.schema.json); `validate` checks its shape and, in `--strict` mode, that every turn and the session have a summary.
 - **Honest about blind spots** — a tool call whose result never arrived is shown as "edit attempted, result unknown" instead of causing an error, and untracked shell edits are disclosed in the page header rather than silently dropped.
 
 ## How it works
@@ -198,7 +198,7 @@ A story page holds your session word for word: prompts, Claude's replies, diffs,
 
 ## Reference and scope
 
-- [Skill definition](session-story/SKILL.md) · [Schema](session-story/schemas/story.schema.json) · [Example output](examples/story.html) · [Changelog](CHANGELOG.md)
+- [Skill definition](session-story/SKILL.md) · [Schema](cli/schemas/story.schema.json) · [Example output](examples/story.html) · [Changelog](CHANGELOG.md)
 
 A hosted viewer and WYSIWYG editing are intentionally outside the current scope. Codex/Cursor/OpenCode support is planned for a later release.
 
@@ -206,8 +206,8 @@ A hosted viewer and WYSIWYG editing are intentionally outside the current scope.
 
 | Path                  | What it is                                                                                     |
 | --------------------- | ---------------------------------------------------------------------------------------------- |
-| `session-story/`      | **The skill and plugin**: exactly what `npx skills add` and `/plugin install` install (`SKILL.md`, `schemas/`, `.claude-plugin/`). Markdown, JSON and images only |
-| `cli/`                | **The CLI**: the `session-story` npm package (`bin/`, `src/`) that the skill runs through `npx` |
+| `session-story/`      | **The skill and plugin**: exactly what `npx skills add` and `/plugin install` install (`SKILL.md`, `.claude-plugin/`). Markdown, JSON and images only |
+| `cli/`                | **The CLI**: the `session-story` npm package (`bin/`, `src/`, `schemas/`) that the skill runs through `npx` |
 | `test/`               | `node --test` suite for the CLI                                                                |
 | `scripts/`            | Package smoke test, site build, and the synthetic demo session                                 |
 | `site/`               | GitHub Pages start page; `npm run build:site` adds the live example into `_site/`              |
