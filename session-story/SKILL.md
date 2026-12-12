@@ -3,7 +3,7 @@ name: session-story
 description: Generate a self-contained HTML "session story" that links each prompt in a vibe coding session to the file edits it caused, with a review timeline, a GitHub-style diff view, and a plain-language narrative. Use when the user asks for a session recap, changelog, review artifact, "what did Claude change", or wants to share a summary of a Claude Code session with a teammate or stakeholder.
 license: MIT
 metadata:
-  version: "0.6.1"
+  version: "0.6.2"
   author: nalaj
 ---
 
@@ -27,8 +27,8 @@ session" / "/session-story".
 
 1. **Extract.** Run the CLI to pull the session transcript (and any
    subagent transcripts) into a Story IR JSON file:
-   ```bash
-   npx -y session-story@0.6.1 extract -o <scratch>/story.json --brief
+   ```
+   npx -y session-story@0.6.2 extract -o <scratch>/story.json --brief
    ```
    Use `--session <id>` for a specific session or omit it (defaults to
    `--latest`) for the current one. Pass `--cwd <dir>` if the project
@@ -37,10 +37,11 @@ session" / "/session-story".
    brief may carry turns from before the clear - `session.chain` lists the
    session ids included, oldest first. The `--brief` flag also
    prints a projection to stdout - **read only this projection, never the
-   full story.json's hunks.** It carries, per turn: `prompt`,
-   `edits[].{rel, kind, stats}`, `commands[].{command, category, ok,
-   exit_code}`, `replies` (Claude's text replies, the last one longest), `errors[].{tool, target, message}`, and `plan.{approved,
-   excerpt}` when a plan was proposed. An edit carrying `combined_into: N`
+   full story.json's hunks.** It carries, per turn: `prompt`; `edits`,
+   each with `rel`, `kind` and `stats`; `commands`, each with `command`,
+   `category`, `ok` and `exit_code`; `replies` (Claude's text replies, the
+   last one longest); `errors`, each with `tool`, `target` and `message`;
+   and `plan`, with `approved` and `excerpt`, when a plan was proposed. An edit carrying `combined_into: N`
    is a file this turn changed through the shell whose diff git could only
    keep as the session's net change, shown on turn N - the turn did change
    code, so summarize it as a change, with zero stats rather than no edit.
@@ -106,14 +107,14 @@ session" / "/session-story".
      nothing).
 
 3. **Validate.**
-   ```bash
-   npx -y session-story@0.6.1 validate <scratch>/story.json --strict
+   ```
+   npx -y session-story@0.6.2 validate <scratch>/story.json --strict
    ```
    If this reports missing summaries or report fields, go back to step 2.
 
 4. **Render.**
-   ```bash
-   npx -y session-story@0.6.1 render <scratch>/story.json --open
+   ```
+   npx -y session-story@0.6.2 render <scratch>/story.json --open
    ```
    This writes a self-contained HTML file (no server, no dependencies)
    with four switchable views - Review (timeline + a summary of Claude's
@@ -137,7 +138,7 @@ session" / "/session-story".
    switcher in that browser; the page stays on disk, and "Hidden (N)"
    brings it back. A session that is still running shows as Live and
    can't be hidden. Only when the user asks you to delete sessions for
-   real, run `npx -y session-story@0.6.1 delete <session-id>...` (or `--all`). It
+   real, run `npx -y session-story@0.6.2 delete <session-id>...` (or `--all`). It
    deletes their pages and rewrites the index; an id prefix of 4 or more
    characters is enough. It refuses a running session unless `--force`
    is passed, and `--all` keeps running sessions.
@@ -150,8 +151,8 @@ session" / "/session-story".
 
 6. **Optional: markdown.** If the user asks for a PR description or a
    handoff for a fresh session, run
-   ```bash
-   npx -y session-story@0.6.1 export <scratch>/story.json [--template handoff]
+   ```
+   npx -y session-story@0.6.2 export <scratch>/story.json [--template handoff]
    ```
    and give them the output. Every line comes
    from story.json; paste it as is and add no claims of your own. Files

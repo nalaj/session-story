@@ -1,12 +1,10 @@
 {
   "name": "session-story",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Generate a self-contained HTML session story that links each prompt to the file edits it caused, with a review timeline, a GitHub-style diff view, and a plain-language narrative.",
   "author": {
-    "name": "Nenad Alajbegovic",
-    "url": "https://github.com/nalaj"
+    "name": "Nenad Alajbegovic"
   },
-  "homepage": "https://nalaj.github.io/session-story/",
   "license": "MIT",
   "keywords": [
     "claude-code",

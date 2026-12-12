@@ -18,7 +18,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/Agent-Skill-7C3AED?style=flat-square" alt="Agent Skill" />
   <img src="https://img.shields.io/badge/node-%3E%3D18.18-339933?style=flat-square" alt="Node 18.18 or later" />
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.1-0891b2?style=flat-square" alt="Version 0.6.1" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.2-0891b2?style=flat-square" alt="Version 0.6.2" /></a>
 </p>
 
 ## Session Story

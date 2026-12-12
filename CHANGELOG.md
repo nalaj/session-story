@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.2
+
+- Plugin directory review fixes, second round. `plugin.json` drops its `homepage` and `author.url` fields, so the manifest carries no addresses; the root `marketplace.json` still lists the homepage.
+- `SKILL.md` lists the brief's per-turn fields in plain words instead of brace notation, and its code blocks no longer carry a language label.
+
 ## 0.6.1
 
 - Plugin directory review fixes. The schema moved from `session-story/schemas/` to `cli/schemas/` and now ships with the npm package; the plugin folder holds only `SKILL.md`, `LICENSE`, the plugin manifest and its icon.
