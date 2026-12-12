@@ -35,10 +35,16 @@ jobs:
         shell: bash
         run: |
           version="$(node -p "require('./package.json').version")"
+          # npm holds each new version for the maintainer's two-factor approval,
+          # so CI usually can't publish. A failed or skipped publish leaves a
+          # notice and lets the GitHub release go ahead; publish and approve
+          # by hand instead.
           if npm view "session-story@$version" version >/dev/null 2>&1; then
             echo "session-story@$version is already on npm; skipping publish"
-          else
-            npm publish --provenance --access public
+          elif [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::notice::No NPM_TOKEN secret; skipped publishing session-story@$version. Publish it by hand."
+          elif ! npm publish --provenance --access public; then
+            echo "::notice::npm publish of session-story@$version did not go through; publish and approve it by hand."
           fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
